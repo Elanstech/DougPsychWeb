@@ -261,7 +261,11 @@ function initMeccQuiz() {
         .then(function (r) {
             if (!r.ok || String(r.body.success) === 'false') throw new Error(r.body.message || 'Send failed');
             try { localStorage.removeItem(DRAFT_KEY); } catch (err) { /* ignore */ }
-            if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_name: 'mecc_self_assessment' });
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', 'generate_lead', { form_name: 'mecc_self_assessment' });
+                /* Google Ads conversion "MECC quiz lead" (fires once, only after the quiz is sent) */
+                window.gtag('event', 'conversion', { send_to: 'AW-16789894941/FF-DCOu9_rcdEJ3uhcY-' });
+            }
             form.hidden = true;
             parts.forEach(function (li) { li.classList.remove('is-current'); li.classList.add('is-done'); li.removeAttribute('aria-current'); });
             done.hidden = false;
@@ -311,6 +315,10 @@ function initCoachProfiles() {
         /* Click on the backdrop (the dialog box itself, outside the panel) */
         dialog.addEventListener('click', function (e) { if (e.target === dialog) close(dialog); });
         dialog.addEventListener('close', function () { document.body.classList.remove('modal-open'); });
+        /* "Book a Consultation" inside a profile jumps to the page's call section: close the pop-up first */
+        dialog.querySelectorAll('a[href^="#"]').forEach(function (a) {
+            a.addEventListener('click', function () { close(dialog); });
+        });
     });
 }
 
