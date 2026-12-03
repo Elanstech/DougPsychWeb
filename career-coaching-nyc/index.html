@@ -32,6 +32,9 @@
       gtag('config', 'AW-16789894941');
     </script>
 
+    <!-- Elfsight platform (contact form widget) -->
+    <script src="https://static.elfsight.com/platform/platform.js" async></script>
+
     <link rel="stylesheet" href="/css/coaching-landing.css">
 </head>
 <body>
@@ -68,33 +71,13 @@
         </div>
 
         <div class="lp-card" id="consult">
-            <div id="lpCardIntro">
-                <h2>Book your free 30-minute consultation</h2>
-                <p class="lp-card-sub">Tell us where you feel stuck. Dr. Uhlig will reach out to schedule your consultation.</p>
+            <h2>Book your free 30-minute consultation</h2>
+            <p class="lp-card-sub">Send the form and Dr. Uhlig will reach out to schedule your consultation.</p>
+            <!-- Elfsight Contact Form Widget: the same form as /htmls/contact.html. js/ads-tracking.js reports a sent form to Google Ads ("Website lead") -->
+            <div class="lp-widget">
+                <div class="elfsight-app-7a063013-7327-45f2-8e58-f32816e4b9f2" data-elfsight-app-lazy></div>
             </div>
-            <form class="lp-form" id="lpForm" novalidate data-page="/career-coaching-nyc/">
-                <div class="lp-field">
-                    <label for="lpName">Your name</label>
-                    <input type="text" id="lpName" name="Name" autocomplete="name" required>
-                </div>
-                <div class="lp-field">
-                    <label for="lpContact">Phone or email</label>
-                    <input type="text" id="lpContact" name="Phone or email" autocomplete="tel" inputmode="email" required>
-                </div>
-                <div class="lp-field">
-                    <label for="lpMsg">What would you like to work on? <span>(optional)</span></label>
-                    <textarea id="lpMsg" name="Wants to work on" rows="3" placeholder="e.g. changing careers, a promotion, the job search"></textarea>
-                </div>
-                <input type="text" name="_honey" class="lp-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <p class="lp-error" id="lpError" role="alert" hidden></p>
-                <button type="submit" class="lp-btn" id="lpSend">Request My Free Consultation</button>
-                <p class="lp-form-note">Or call <a href="tel:2124194884">(212) 419-4884</a></p>
-            </form>
-            <div class="lp-done" id="lpDone" tabindex="-1" hidden>
-                <h2>Thank you</h2>
-                <p>Dr. Uhlig will review your request and reach out to schedule your consultation. If you'd like to talk sooner, call <a href="tel:2124194884">(212) 419-4884</a>.</p>
-                <a class="lp-next" href="/htmls/coaching.html#assessment">Give your coach a head start &rarr;<small>Optional: the 5-minute leadership self-assessment</small></a>
-            </div>
+            <p class="lp-form-note">Or call <a href="tel:2124194884">(212) 419-4884</a>, Mon&ndash;Fri, 9 AM&ndash;7 PM</p>
         </div>
     </div>
 </section>
@@ -161,7 +144,7 @@
         <p class="lp-kicker">How it starts</p>
         <h2>Three simple steps</h2>
         <ol class="lp-steps">
-            <li><h3>Request your free consultation</h3><p>Send the short form or call (212) 419-4884. Dr. Uhlig will reach out to schedule.</p></li>
+            <li><h3>Request your free consultation</h3><p>Send the form or call (212) 419-4884. Dr. Uhlig will reach out to schedule.</p></li>
             <li><h3>A 30-minute conversation</h3><p>We talk through where you feel stuck and map out how coaching can move you toward real results.</p></li>
             <li><h3>Meet your coach</h3><p>We match you with a coach whose experience fits your goals. Sessions are in Midtown Manhattan or by Zoom, Teams or phone.</p></li>
         </ol>
@@ -188,6 +171,7 @@
             <a class="lp-btn" href="#consult">Request My Free Consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="lp-btn lp-btn-ghost" href="tel:2124194884"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Call (212) 419-4884</a>
         </div>
+        <p class="lp-office">Already sent the form? Give your coach a head start with the <a href="/htmls/coaching.html#assessment" style="color:#fff">5-minute leadership self-assessment</a>.</p>
         <p class="lp-office">274 Madison Ave, Suite 905, New York, NY 10016 &middot; Mon&ndash;Fri, 9:00 AM&ndash;7:00 PM &middot; Virtual coaching available worldwide</p>
     </div>
 </section>
@@ -206,6 +190,5 @@
 </div>
 
 <script src="/js/ads-tracking.js" defer></script>
-<script src="/js/coaching-landing.js" defer></script>
 </body>
 </html>
