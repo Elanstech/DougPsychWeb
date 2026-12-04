@@ -370,6 +370,8 @@
     <!-- Site styles -->
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/coaching.css">
+    <!-- Elfsight platform (contact form widget) -->
+    <script src="https://static.elfsight.com/platform/platform.js" async></script>
 </head>
 <body id="top">
 <!-- MECC header — styles: css/coaching.css (MECC HEADER) · logic: js/coaching.js (initMeccBar)
@@ -384,7 +386,7 @@
         <nav class="mecc-status" aria-label="Page sections">
             <a href="#mecc" class="mecc-step">About</a>
             <a href="#coaches" class="mecc-step">Coaches</a>
-            <a href="#assessment" class="mecc-step">Quiz</a>
+            <a href="#assessment" class="mecc-step">Consult</a>
             <a href="#approach" class="mecc-step">Method</a>
             <a href="#services" class="mecc-step">Services</a>
             <a href="#office" class="mecc-step">Contact</a>
@@ -408,7 +410,7 @@
     <nav aria-label="Page sections">
         <a href="#mecc">Who we are</a>
         <a href="#coaches">Our coaches</a>
-        <a href="#assessment">Take the quiz</a>
+        <a href="#assessment">Book a consultation</a>
         <a href="#approach">Method</a>
         <a href="#services">Services</a>
         <a href="#office">Contact</a>
@@ -436,7 +438,7 @@
             <p class="mecc-hero-promise">We will help you get unstuck.</p>
         </div>
         <div class="mecc-hero-actions">
-            <a href="#assessment" class="mecc-btn mecc-btn-gold">Take the Quiz</a>
+            <a href="#assessment" class="mecc-btn mecc-btn-gold">Book a Free Consultation</a>
             <a href="#coaches" class="mecc-btn mecc-btn-ghost">Meet Your Coaches</a>
         </div>
     </div>
@@ -692,126 +694,23 @@
         </div>
             <div class="mecc-car-dots" id="coachDots" role="tablist" aria-label="Coach pages"></div>
         </div>
-        <p class="mecc-coach-note reveal">Not sure who fits best? <a href="#assessment">Take the quiz</a> and we&rsquo;ll match you with the right coach.</p>
+        <p class="mecc-coach-note reveal">Not sure who fits best? <a href="#assessment">Send us a message</a> and we&rsquo;ll match you with the right coach.</p>
     </div>
 </section>
 
-<!-- Self-Assessment -->
+<!-- Consultation request (Dec 4 2026: the self-assessment quiz was replaced by the Elfsight contact form -
+     the same form as /htmls/contact.html and the MECC ad pages. js/ads-tracking.js reports a sent form to Google Ads as "Website lead") -->
 <section class="mecc-assessment" id="assessment">
     <div class="container mecc-assess-grid">
         <div class="mecc-assess-intro reveal">
-            <h2 class="mecc-h2">Leadership Intake &amp; Self-Assessment</h2>
-            <p class="mecc-assess-why"><strong>Not sure where to start? Take this short quiz first.</strong> In about five minutes it helps you get clear on what you want from coaching, and it helps us match you with the right coach so your first consultation is focused on you from minute one.</p>
-            <p>There are no right or wrong answers. Your responses go directly to Dr. Uhlig and are kept confidential.</p>
-            <ol class="mecc-assess-parts">
-                <li>Where you are now</li>
-                <li>Your coaching goals</li>
-                <li>Coaching partnership</li>
-                <li>Your contact details</li>
-            </ol>
+            <h2 class="mecc-h2">Book Your Free 30-Minute Consultation</h2>
+            <p class="mecc-assess-why"><strong>Tell us a little about where you are and what you want to change.</strong> Dr. Uhlig reads every message himself and will reach out to schedule your complimentary consultation.</p>
+            <p>Everything you share is kept confidential. Prefer to talk? Call <a href="tel:2124194884">(212) 419-4884</a>, Mon&ndash;Fri, 9 AM&ndash;7 PM.</p>
         </div>
         <div class="mecc-form-wrap reveal">
-            <!-- Self-assessment quiz — logic: js/coaching.js (initMeccQuiz). Answers are emailed to Doug via FormSubmit. -->
-            <form class="mq" id="meccQuiz" novalidate>
-                <div class="mq-top">
-                    <p class="mq-count" id="mqCount" aria-live="polite">Part 1 of 4</p>
-                    <div class="mq-bar" role="progressbar" aria-label="Assessment progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><span id="mqBar"></span></div>
-                </div>
-
-                <fieldset class="mq-step" tabindex="-1">
-                    <legend class="mq-title">Where you are now</legend>
-                    <div class="mq-field">
-                        <label for="q1">What leadership capability would you most like to strengthen?</label>
-                        <textarea id="q1" name="1. Capability to strengthen" rows="3"></textarea>
-                    </div>
-                    <div class="mq-field">
-                        <label for="q2">What is the most important leadership or professional challenge you are facing right now?</label>
-                        <textarea id="q2" name="2. Most important current challenge" rows="3"></textarea>
-                    </div>
-                </fieldset>
-
-                <fieldset class="mq-step" tabindex="-1" hidden>
-                    <legend class="mq-title">Your coaching goals</legend>
-                    <div class="mq-field">
-                        <label for="q3">What would you most like to accomplish through executive coaching?</label>
-                        <textarea id="q3" name="3. What they want to accomplish" rows="3"></textarea>
-                    </div>
-                    <div class="mq-field">
-                        <label for="q4">Is there a leadership situation, relationship, or decision you would like to work through with your coach?</label>
-                        <textarea id="q4" name="4. Situation to work through with coach" rows="3"></textarea>
-                    </div>
-                </fieldset>
-
-                <fieldset class="mq-step" tabindex="-1" hidden>
-                    <legend class="mq-title">Coaching partnership</legend>
-                    <div class="mq-field">
-                        <p class="mq-q" id="q5Label">What do you most want from your coach? <span class="mq-hint">Choose all that apply.</span></p>
-                        <div class="mq-options" role="group" aria-labelledby="q5Label">
-                            <label class="mq-option"><input type="checkbox" name="5. What they want from a coach" value="A confidential sounding board"><span>A confidential sounding board</span></label>
-                            <label class="mq-option"><input type="checkbox" name="5. What they want from a coach" value="Honest, direct feedback"><span>Honest, direct feedback</span></label>
-                            <label class="mq-option"><input type="checkbox" name="5. What they want from a coach" value="Accountability"><span>Accountability</span></label>
-                            <label class="mq-option"><input type="checkbox" name="5. What they want from a coach" value="New perspectives and ideas"><span>New perspectives and ideas</span></label>
-                            <label class="mq-option"><input type="checkbox" name="5. What they want from a coach" value="Help navigating a specific challenge"><span>Help navigating a specific challenge</span></label>
-                            <label class="mq-option"><input type="checkbox" name="5. What they want from a coach" value="Leadership skill development"><span>Leadership skill development</span></label>
-                            <label class="mq-option"><input type="checkbox" name="5. What they want from a coach" value="Career/advancement guidance"><span>Career/advancement guidance</span></label>
-                            <label class="mq-option"><input type="checkbox" id="q5OtherToggle" name="5. What they want from a coach" value="Other"><span>Other</span></label>
-                        </div>
-                        <label for="q5Other" class="mq-sr">Other, please describe</label>
-                        <input type="text" id="q5Other" name="5. Other (described)" placeholder="Tell us what else you're looking for" hidden>
-                    </div>
-                    <div class="mq-field">
-                        <p class="mq-q" id="q6Label">How ready are you to make meaningful changes?</p>
-                        <div class="mq-scale" role="radiogroup" aria-labelledby="q6Label">
-                            <label class="mq-point"><input type="radio" name="6. Readiness to change (1 to 5)" value="1"><span>1</span></label>
-                            <label class="mq-point"><input type="radio" name="6. Readiness to change (1 to 5)" value="2"><span>2</span></label>
-                            <label class="mq-point"><input type="radio" name="6. Readiness to change (1 to 5)" value="3"><span>3</span></label>
-                            <label class="mq-point"><input type="radio" name="6. Readiness to change (1 to 5)" value="4"><span>4</span></label>
-                            <label class="mq-point"><input type="radio" name="6. Readiness to change (1 to 5)" value="5"><span>5</span></label>
-                        </div>
-                        <div class="mq-scale-ends" aria-hidden="true"><span>Not yet ready</span><span>Very ready</span></div>
-                    </div>
-                    <div class="mq-field">
-                        <label for="q7">Is there anything else you would like your coach to know before we begin?</label>
-                        <textarea id="q7" name="7. Anything else for the coach" rows="3"></textarea>
-                    </div>
-                </fieldset>
-
-                <fieldset class="mq-step" tabindex="-1" hidden>
-                    <legend class="mq-title">Where should Dr. Uhlig reach you?</legend>
-                    <div class="mq-grid">
-                        <div class="mq-field">
-                            <label for="qName">Full name <span class="mq-req">(required)</span></label>
-                            <input type="text" id="qName" name="Name" autocomplete="name" required>
-                        </div>
-                        <div class="mq-field">
-                            <label for="qEmail">Email <span class="mq-req">(required)</span></label>
-                            <input type="email" id="qEmail" name="Email" autocomplete="email" required>
-                        </div>
-                        <div class="mq-field">
-                            <label for="qPhone">Phone</label>
-                            <input type="tel" id="qPhone" name="Phone" autocomplete="tel">
-                        </div>
-                        <div class="mq-field">
-                            <label for="qRole">Title and organization</label>
-                            <input type="text" id="qRole" name="Title and organization" autocomplete="organization-title">
-                        </div>
-                    </div>
-                    <p class="mq-note">Your answers go only to Dr. Uhlig and are kept confidential.</p>
-                    <input type="text" name="_honey" class="mq-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-                </fieldset>
-
-                <p class="mq-error" id="mqError" role="alert" hidden></p>
-
-                <div class="mq-nav">
-                    <button type="button" class="mq-back" id="mqBack" hidden>Back</button>
-                    <button type="submit" class="mecc-btn mecc-btn-gold" id="mqNext">Continue</button>
-                </div>
-            </form>
-
-            <div class="mq-done" id="mqDone" tabindex="-1" hidden>
-                <h3>Thank you</h3>
-                <p>Thank you for taking the time to complete this reflection. Your responses will help us create a coaching experience that is focused, practical, confidential, and relevant to your goals.</p>
-                <p>Dr. Uhlig will review your answers and reach out to schedule your consultation. If you'd like to talk sooner, call <a href="tel:2124194884">(212) 419-4884</a>.</p>
+            <!-- Elfsight Contact Form Widget -->
+            <div class="cf-widget">
+                <div class="elfsight-app-7a063013-7327-45f2-8e58-f32816e4b9f2" data-elfsight-app-lazy></div>
             </div>
         </div>
     </div>
@@ -1087,7 +986,7 @@
                     Request Online
                 </a>
             </div>
-            <p class="cta-note">Mon – Fri, 9:00 AM – 7:00 PM. Prefer to write? Take the 5-minute intake online and Dr. Uhlig will reach out to schedule your consultation.</p>
+            <p class="cta-note">Mon – Fri, 9:00 AM – 7:00 PM. Prefer to write? Send us a message online and Dr. Uhlig will reach out to schedule your consultation.</p>
         </div>
     </div>
 </section>
@@ -1113,7 +1012,7 @@
                     <ul class="footer-links">
                         <li><a href="#mecc">Who We Are</a></li>
                         <li><a href="#coaches">Our Coaches</a></li>
-                        <li><a href="#assessment">Take the Quiz</a></li>
+                        <li><a href="#assessment">Book a Consultation</a></li>
                         <li><a href="#services">Services</a></li>
                         <li><a href="../index.html?site=therapy">Therapy</a></li>
                     </ul>
